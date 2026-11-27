@@ -1,0 +1,8 @@
+
+{% extends "base.html" %}{% block title %}관리자 | 알팡월드 블랙리스트{% endblock %}{% block content %}
+<div class="adminhead"><div><p class="eyebrow">ADMIN</p><h1>제보 관리</h1></div><a href="/admin/logout">로그아웃</a></div>
+<section><h2>검토 대기</h2><div class="adminlist">{% for r in pending %}<a href="/admin/report/{{r.id}}" class="adminrow"><b>#{{r.id}} {{r.nickname}}</b><span>{{r.category}}</span><span>{{r.incident_date}}</span></a>{% else %}<div class="empty">검토 대기 제보가 없습니다.</div>{% endfor %}</div></section>
+<section><h2>보류</h2><div class="adminlist">{% for r in hold %}<a href="/admin/report/{{r.id}}" class="adminrow"><b>#{{r.id}} {{r.nickname}}</b><span>{{r.category}}</span><span>{{r.incident_date}}</span></a>{% else %}<div class="empty">보류 제보가 없습니다.</div>{% endfor %}</div></section>
+<section><h2>최근 승인</h2><div class="adminlist">{% for r in approved %}<a href="/admin/report/{{r.id}}" class="adminrow"><b>#{{r.id}} {{r.nickname}}</b><span>{{r.category}}</span><span>승인</span></a>{% endfor %}</div></section>
+<section><h2>최근 반려</h2><div class="adminlist">{% for r in rejected %}<a href="/admin/report/{{r.id}}" class="adminrow"><b>#{{r.id}} {{r.nickname}}</b><span>{{r.category}}</span><span>반려</span></a>{% endfor %}</div></section>
+{% endblock %}

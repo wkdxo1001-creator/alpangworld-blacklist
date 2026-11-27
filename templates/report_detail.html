@@ -1,0 +1,9 @@
+
+{% extends "base.html" %}{% block title %}피해사례 #{{row.id}} | 알팡월드 블랙리스트{% endblock %}{% block content %}
+<article class="detail"><span class="tag">{{row.category}}</span><h1>{{row.nickname}} 관련 피해사례</h1>
+<div class="meta"><span>피해일시 {{row.incident_date}}</span>{% if row.damage_amount %}<span>피해금액 {{row.damage_amount}}</span>{% endif %}</div>
+<div class="content"><h2>제보 내용</h2><p>{{row.description}}</p></div>
+{% if evidence %}<div class="evidence"><h2>증거자료</h2><div class="evidence-grid">{% for e in evidence %}<img src="{{url_for('static', filename='uploads/'+e.filename)}}" alt="증거자료">{% endfor %}</div></div>{% endif %}
+<div class="notice"><b>안내</b><p>본 게시물은 이용자가 제출한 자료를 바탕으로 관리자 검토 후 게시되었습니다. 수사기관 또는 법원의 확정 판단을 대신하지 않습니다. 사실관계에 대한 이의제기 또는 정정 요청은 <a href="/appeal">이의제기/정정 요청</a>을 이용해주세요.</p></div>
+</article>
+{% endblock %}

@@ -1,0 +1,8 @@
+
+{% extends "base.html" %}{% block content %}<div class="pagehead"><p class="eyebrow">REPORT #{{row.id}}</p><h1>{{row.nickname}} / {{row.category}}</h1><p>상태: <b>{{row.status}}</b> · 접수 {{row.created_at}}</p></div>
+<div class="admin-detail"><h2>피해 정보</h2><dl><dt>피해일시</dt><dd>{{row.incident_date}}</dd><dt>피해금액</dt><dd>{{row.damage_amount or "-"}}</dd><dt>제보자 연락수단</dt><dd>{{row.reporter_contact or "-"}}</dd></dl>
+<h2>피해 내용</h2><div class="textbox">{{row.description}}</div>
+{% if evidence %}<h2>증거자료</h2><div class="evidence-grid">{% for e in evidence %}<a target="_blank" href="{{url_for('static', filename='uploads/'+e.filename)}}"><img src="{{url_for('static', filename='uploads/'+e.filename)}}" alt="증거자료"></a>{% endfor %}</div>{% endif %}
+<form method="post" action="/admin/report/{{row.id}}/action" class="moderate"><textarea name="admin_note" placeholder="관리자 메모 / 반려 사유">{{row.admin_note}}</textarea><div><button name="action" value="approved" class="approve">승인</button><button name="action" value="hold">보류</button><button name="action" value="rejected" class="reject">반려</button></div></form>
+<form method="post" action="/admin/report/{{row.id}}/delete" onsubmit="return confirm('정말 삭제할까요?')"><button class="danger">영구 삭제</button></form></div>
+{% endblock %}

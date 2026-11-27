@@ -1,0 +1,18 @@
+
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="알팡월드 거래 안전정보 및 피해사례 검색·제보 서비스">
+<title>{% block title %}알팡월드 블랙리스트{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<!-- AdSense: 승인 후 실제 publisher ID로 교체하세요. -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script> -->
+</head><body>
+<header><div class="wrap nav"><a class="logo" href="/">ALPANG <span>BLACKLIST</span></a>
+<nav><a href="/reports">피해사례</a><a href="/safety">안전거래 가이드</a><a href="/faq">FAQ</a><a class="report-btn" href="/submit">제보하기</a></nav></div></header>
+<main class="wrap">
+{% with messages=get_flashed_messages(with_categories=true) %}{% for cat,msg in messages %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer><div class="wrap footer"><div><b>알팡월드 블랙리스트</b><p>알팡월드 이용자의 안전한 거래와 플레이를 위한 피해사례 정보 서비스</p></div>
+<div class="footlinks"><a href="/terms">이용약관</a><a href="/privacy">개인정보처리방침</a><a href="/policy">운영정책</a><a href="/appeal">이의제기/정정</a></div></div></footer>
+</body></html>

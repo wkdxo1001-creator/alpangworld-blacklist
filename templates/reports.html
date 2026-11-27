@@ -1,0 +1,5 @@
+
+{% extends "base.html" %}{% block title %}피해사례 | 알팡월드 블랙리스트{% endblock %}{% block content %}
+<div class="pagehead"><p class="eyebrow">APPROVED REPORTS</p><h1>승인된 피해사례</h1><p>이용자 제보 자료를 관리자 검토 후 게시한 사례입니다.</p></div>
+<div class="list">{% for r in rows %}<a href="/report/{{r.id}}" class="listitem"><div><span class="tag">{{r.category}}</span><h3>{{r.nickname}}</h3><small>{{r.incident_date}}</small></div><div><p>{{r.description[:150]}}{% if r.description|length>150 %}…{% endif %}</p></div></a>{% else %}<div class="empty">등록된 사례가 없습니다.</div>{% endfor %}</div>
+{% endblock %}

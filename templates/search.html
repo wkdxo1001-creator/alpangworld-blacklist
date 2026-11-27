@@ -1,0 +1,6 @@
+
+{% extends "base.html" %}{% block title %}닉네임 검색 | 알팡월드 블랙리스트{% endblock %}{% block content %}
+<div class="pagehead"><p class="eyebrow">SEARCH</p><h1>닉네임 검색</h1><form class="inline-search"><input name="nickname" value="{{nickname}}" placeholder="닉네임"><button>검색</button></form></div>
+{% if nickname %}<p class="result-count"><b>{{nickname}}</b> 검색 결과 {{rows|length}}건</p>{% endif %}
+<div class="list">{% for r in rows %}<a href="/report/{{r.id}}" class="listitem"><div><span class="tag">{{r.category}}</span><h3>{{r.nickname}}</h3></div><div><small>{{r.incident_date}}</small><p>{{r.description[:120]}}{% if r.description|length>120 %}…{% endif %}</p></div></a>{% else %}<div class="empty">승인된 피해사례가 없습니다.</div>{% endfor %}</div>
+{% endblock %}

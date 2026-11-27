@@ -1,0 +1,14 @@
+
+{% extends "base.html" %}{% block title %}피해 제보하기 | 알팡월드 블랙리스트{% endblock %}{% block content %}
+<div class="formpage"><div class="pagehead"><p class="eyebrow">REPORT</p><h1>피해사례 제보</h1><p>제보 내용은 관리자 검토 후 승인된 사례만 공개됩니다.</p></div>
+<form method="post" enctype="multipart/form-data" class="form">
+<label>피해 대상 닉네임 *<input name="nickname" required></label>
+<label>피해 발생 일시 *<input type="datetime-local" name="incident_date" required></label>
+<label>피해 유형 *<select name="category" required><option value="">선택</option><option>쩔 비용 먹튀</option><option>보스 분배 먹튀</option><option>메소 거래</option><option>아이템 거래</option><option>현금 거래 관련</option><option>계정 관련</option><option>기타</option></select></label>
+<label>피해 금액/규모<input name="damage_amount" placeholder="예: 5,000,000 메소"></label>
+<label>피해 내용 *<textarea name="description" rows="9" required placeholder="발생 경위와 확인 가능한 사실을 중심으로 작성해주세요."></textarea></label>
+<label>제보자 연락수단(선택)<input name="reporter_contact" placeholder="이메일 또는 기타 연락수단"></label>
+<label>증거자료<input type="file" name="evidence" multiple accept=".jpg,.jpeg,.png,.webp"><small>JPG/PNG/WEBP, 파일당 최대 10MB. 불필요한 개인정보가 포함되지 않도록 주의하세요.</small></label>
+<label class="check"><input type="checkbox" name="consent" value="yes" required> 허위·악의적 제보가 아니며 운영정책을 확인했습니다.</label>
+<button class="primary">제보 제출</button></form></div>
+{% endblock %}
